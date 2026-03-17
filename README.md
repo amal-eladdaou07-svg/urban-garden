@@ -96,7 +96,7 @@ Le site s'adapte parfaitement à tous les écrans :
 
 ## 👩‍💻 Auteure
 
-**Amal EL ADDAOUI** - Développeuse web passionnée
+**Amal EL ADDAOU** - Développeuse web passionnée
 
 - 📧 Email : [amaleladdaou07@gmail.com](mailto:amaleladdaou07@gmail.com)
 - 📱 Téléphone : 0622864675
