@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Garden · Notre histoire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .story-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 5%;
+    }
+
+    .story-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .story-header h1 {
+      font-size: 2.5rem;
+      color: var(--sage);
+      margin-bottom: 1rem;
+    }
+
+    .story-header p {
+      color: var(--brown);
+      opacity: 0.8;
+      font-size: 1.1rem;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin: 4rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .story-image figure {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .story-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .story-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .story-image figcaption {
+      background: var(--terracotta);
+      color: white;
+      padding: 0.8rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .story-text p {
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .values-section {
+      background: linear-gradient(135deg, var(--sage), #9bba9b);
+      color: white;
+      padding: 4rem 5%;
+      border-radius: 10px;
+      margin: 4rem 0;
+    }
+
+    .values-section h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 3rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .value-card {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+    }
+
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .value-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .team-section {
+      margin: 4rem 0;
+    }
+
+    .team-section h2 {
+      text-align: center;
+      color: var(--sage);
+      margin-bottom: 3rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .team-member {
+      text-align: center;
+    }
+
+    .team-member figure {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--sage);
+    }
+
+    .team-member img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-member figcaption {
+      background: var(--terracotta);
+      color: white;
+      padding: 0.3rem;
+      font-size: 0.8rem;
+      transform: translateY(0);
+    }
+
+    .team-member h3 {
+      margin: 1rem 0 0.3rem;
+      color: var(--brown);
+    }
+
+    .team-member p {
+      color: var(--sage);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Urban Garden</a>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Accueil</a>
+        <a href="about.html" class="active">Notre histoire</a>
+        <a href="services.html">Carte</a>
+        <a href="gallery.html">Galerie</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="story-section">
+      <div class="story-header">
+        <h1>Notre <span style="color: var(--terracotta);">histoire</span></h1>
+        <p>Comment Urban Garden est né d'une passion pour le café et les plantes</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-image">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600" alt="Notre premier café">
+            <figcaption>Ouverture du premier Urban Garden en 2024</figcaption>
+          </figure>
+        </div>
+        <div class="story-text">
+          <p><strong>Urban Garden est né en 2024</strong> d'une passion commune pour le café de qualité et les plantes d'intérieur. Amal, fondatrice et passionnée, a voulu créer un espace unique où les amateurs de café et de nature pourraient se rencontrer.</p>
+          <p>Après des années à voyager et à découvrir les meilleurs cafés du monde, l'idée d'un lieu alliant <strong>détente, nature et saveurs</strong> s'est imposée comme une évidence. Chaque détail a été pensé pour offrir une expérience chaleureuse et apaisante.</p>
+          <p>Aujourd'hui, Urban Garden est devenu un rendez-vous incontournable pour les amoureux de café et de plantes à Mohammadia. Notre équipe passionnée vous accueille dans un cadre unique, entouré de verdure.</p>
+        </div>
+      </div>
+
+      <div class="values-section">
+        <h2>Nos valeurs</h2>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">🌱</div>
+            <h3>Nature</h3>
+            <p>Respect de l'environnement et plantes soigneusement sélectionnées</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">☕</div>
+            <h3>Qualité</h3>
+            <p>Cafés de spécialité torréfiés avec passion</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <h3>Partage</h3>
+            <p>Un lieu d'échange et de convivialité</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">💚</div>
+            <h3>Authenticité</h3>
+            <p>Des produits faits maison avec amour</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-section">
+        <h2>L'équipe</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <figure>
+              <img src="images/image-amal.jpg" alt="Amal">
+              <figcaption>Fondatrice</figcaption>
+            </figure>
+            <h3>Amal EL ADDAOUI</h3>
+            <p>Passionnée de café</p>
+          </div>
+          <div class="team-member">
+            <figure>
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Karim">
+              <figcaption>Barista</figcaption>
+            </figure>
+            <h3>Karim</h3>
+            <p>Maître torréfacteur</p>
+          </div>
+          <div class="team-member">
+            <figure>
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Leila">
+              <figcaption>Chef pâtissière</figcaption>
+            </figure>
+            <h3>Leila</h3>
+            <p>Créations sucrées</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Urban Garden</h4>
+        <p style="opacity: 0.8;">Café & plantes d'intérieur</p>
+        <p style="opacity: 0.7; margin-top: 1rem;">Créé avec ❤️ par Amal EL ADDAOU</p>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <p>Mar-Sam: 9h - 19h</p>
+        <p>Dim: 10h - 17h</p>
+        <p>Lun: Fermé</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 Mohammadia, Maroc</p>
+        <p>📧 bonjour@urbangarden.ma</p>
+        <p>📱 0622864675</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Urban Garden · Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

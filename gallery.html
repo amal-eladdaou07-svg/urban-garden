@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Garden · Galerie</title>
+  
+  <meta name="description" content="Découvrez l'ambiance unique d'Urban Garden à travers notre galerie photos." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .gallery-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+
+    .gallery-header h1 {
+      font-size: 2.5rem;
+      color: var(--sage);
+      margin-bottom: 1rem;
+    }
+
+    .gallery-header p {
+      color: var(--brown);
+      opacity: 0.8;
+      font-size: 1.1rem;
+    }
+
+    /* Filtres */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 3rem;
+    }
+
+    .filter-btn {
+      padding: 0.8rem 2rem;
+      border: 2px solid var(--sage);
+      background: transparent;
+      color: var(--brown);
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--sage);
+      color: white;
+    }
+
+    /* Grille de galerie */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(93, 74, 60, 0.9), transparent);
+      color: white;
+      padding: 2rem 1rem 1rem;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    .gallery-overlay h3 {
+      color: white;
+      margin-bottom: 0.3rem;
+      font-size: 1.2rem;
+    }
+
+    .gallery-overlay p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Section vidéo */
+    .video-section {
+      margin: 4rem 0;
+      padding: 3rem;
+      background: linear-gradient(135deg, var(--cream), #f0e9db);
+      border-radius: 20px;
+    }
+
+    .video-section h2 {
+      text-align: center;
+      color: var(--sage);
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .video-container {
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .video-container video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .video-caption {
+      text-align: center;
+      margin-top: 1rem;
+      color: var(--brown);
+      font-style: italic;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .lightbox-close:hover {
+      color: var(--terracotta);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 1rem;
+      background: rgba(139, 169, 137, 0.3);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--sage);
+    }
+
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+
+    @media (min-width: 768px) {
+      .lightbox-prev { left: -60px; }
+      .lightbox-next { right: -60px; }
+    }
+
+    /* Images responsives */
+    .picture-demo {
+      margin: 4rem 0;
+      text-align: center;
+    }
+
+    .picture-demo h2 {
+      color: var(--sage);
+      margin-bottom: 2rem;
+    }
+
+    .picture-demo picture img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Urban Garden</a>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Accueil</a>
+        <a href="about.html">Notre histoire</a>
+        <a href="services.html">Carte</a>
+        <a href="gallery.html" class="active">Galerie</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="gallery-header">
+        <h1>Notre <span style="color: var(--terracotta);">galerie</span></h1>
+        <p>Ambiance, saveurs et verdure chez Urban Garden</p>
+      </div>
+
+      <!-- Section vidéo (avec votre vidéo) -->
+      <div class="video-section">
+        <h2>L'ambiance Urban Garden</h2>
+        <div class="video-container">
+          <video autoplay muted loop playsinline>
+            <source src="videos/watermarked_preview%20(2).mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la vidéo.
+          </video>
+        </div>
+        <p class="video-caption">Notre serveur prenant soin de nos clients</p>
+      </div>
+
+      <!-- Filtres -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="cafe">Café</button>
+        <button class="filter-btn" data-filter="patisserie">Pâtisseries</button>
+        <button class="filter-btn" data-filter="plantes">Plantes</button>
+        <button class="filter-btn" data-filter="ambiance">Ambiance</button>
+      </div>
+
+      <!-- Grille de galerie -->
+      <div class="gallery-grid">
+        <!-- Café 1 -->
+        <div class="gallery-item" data-category="cafe">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400" alt="Café latte" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Café Latte</h3>
+            <p>Notre spécialité maison</p>
+          </div>
+        </div>
+
+        <!-- Pâtisserie 1 -->
+        <div class="gallery-item" data-category="patisserie">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400" alt="Pâtisseries" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Pâtisseries fines</h3>
+            <p>Créations du jour</p>
+          </div>
+        </div>
+
+        <!-- Plantes 1 -->
+        <div class="gallery-item" data-category="plantes">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" alt="Plantes" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Plantes d'intérieur</h3>
+            <p>Sélection unique</p>
+          </div>
+        </div>
+
+        <!-- Ambiance 1 -->
+        <div class="gallery-item" data-category="ambiance">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400" alt="Ambiance café" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Coin détente</h3>
+            <p>Espace cosy et chaleureux</p>
+          </div>
+        </div>
+
+        <!-- Café 2 -->
+        <div class="gallery-item" data-category="cafe">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" alt="Café" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Espresso</h3>
+            <p>Corsé et intense</p>
+          </div>
+        </div>
+
+        <!-- Plantes 2 -->
+        <div class="gallery-item" data-category="plantes">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400" alt="Succulentes" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Succulentes</h3>
+            <p>Faciles d'entretien</p>
+          </div>
+        </div>
+
+        <!-- Pâtisserie 2 -->
+        <div class="gallery-item" data-category="patisserie">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" alt="Tarte aux fruits" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Tarte aux fruits</h3>
+            <p>Selon les saisons</p>
+          </div>
+        </div>
+
+        <!-- Ambiance 2 -->
+        <div class="gallery-item" data-category="ambiance">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400" alt="Terrasse" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Terrasse végétale</h3>
+            <p>Au cœur des plantes</p>
+          </div>
+        </div>
+
+        <!-- Café 3 -->
+        <div class="gallery-item" data-category="cafe">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" alt="Café et plantes" loading="lazy">
+          <div class="gallery-overlay">
+            <h3>Café & Plantes</h3>
+            <p>Notre concept unique</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Démonstration picture avec srcset -->
+      <div class="picture-demo">
+        <h2>Image responsive</h2>
+        <picture>
+          <source media="(min-width: 1200px)" srcset="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200">
+          <source media="(min-width: 800px)" srcset="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800">
+          <source media="(min-width: 400px)" srcset="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400" alt="Notre espace" style="width:100%">
+        </picture>
+        <p style="margin-top: 1rem; color: var(--brown);">Cette image s'adapte à la taille de votre écran</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <span class="lightbox-close" id="lightboxClose">&times;</span>
+      <img src="" alt="Lightbox" id="lightboxImg">
+      <span class="lightbox-nav lightbox-prev" id="lightboxPrev">❮</span>
+      <span class="lightbox-nav lightbox-next" id="lightboxNext">❯</span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Urban Garden</h4>
+        <p style="opacity: 0.8;">Café & plantes d'intérieur</p>
+        <p style="opacity: 0.7; margin-top: 1rem;">Créé avec ❤️ par Amal EL ADDAOU</p>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <p>Mar-Sam: 9h - 19h</p>
+        <p>Dim: 10h - 17h</p>
+        <p>Lun: Fermé</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 Mohammadia, Maroc</p>
+        <p>📧 bonjour@urbangarden.ma</p>
+        <p>📱 0622864675</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Urban Garden · Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

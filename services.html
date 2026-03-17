@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Garden · Notre carte</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .menu-section {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .menu-header h1 {
+      font-size: 2.5rem;
+      color: var(--sage);
+      margin-bottom: 1rem;
+    }
+
+    .menu-category {
+      margin-bottom: 2rem;
+    }
+
+    .menu-category h2 {
+      color: var(--terracotta);
+      border-bottom: 2px solid var(--sage);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    details {
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #eee;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      color: var(--brown);
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: '▼';
+      font-size: 0.8rem;
+      color: var(--sage);
+      transition: transform 0.3s;
+    }
+
+    details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .menu-items {
+      margin-top: 1rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-info h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: var(--brown);
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .item-price {
+      font-weight: 600;
+      color: var(--terracotta);
+      font-size: 1.1rem;
+    }
+
+    .pricing-section {
+      background: linear-gradient(135deg, var(--sage), #9bba9b);
+      padding: 3rem;
+      border-radius: 10px;
+      color: white;
+      margin: 3rem 0;
+    }
+
+    .pricing-section h2 {
+      color: white;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .pricing-table th {
+      background: var(--brown);
+      color: white;
+      padding: 1rem;
+      text-align: left;
+    }
+
+    .pricing-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      color: var(--brown);
+    }
+
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pricing-table .featured {
+      background: var(--cream);
+      font-weight: 600;
+    }
+
+    .special-offer {
+      background: var(--terracotta);
+      color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .special-offer h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .special-offer .price {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Urban Garden</a>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Accueil</a>
+        <a href="about.html">Notre histoire</a>
+        <a href="services.html" class="active">Carte</a>
+        <a href="gallery.html">Galerie</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="menu-section">
+      <div class="menu-header">
+        <h1>Notre <span style="color: var(--terracotta);">carte</span></h1>
+        <p>Des saveurs uniques préparées avec passion</p>
+      </div>
+
+      <!-- Boissons chaudes -->
+      <div class="menu-category">
+        <h2>☕ Boissons chaudes</h2>
+        
+        <details open>
+          <summary>Cafés espresso</summary>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Espresso</h3>
+                <div class="item-desc">Corsé et intense</div>
+              </div>
+              <div class="item-price">18 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Double espresso</h3>
+                <div class="item-desc">Pour les amateurs de café fort</div>
+              </div>
+              <div class="item-price">25 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Cappuccino</h3>
+                <div class="item-desc">Espresso + lait mousseux</div>
+              </div>
+              <div class="item-price">28 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Latte</h3>
+                <div class="item-desc">Doux et crémeux</div>
+              </div>
+              <div class="item-price">30 DH</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Thés et infusions</summary>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Thé vert à la menthe</h3>
+                <div class="item-desc">Traditionnel marocain</div>
+              </div>
+              <div class="item-price">22 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Infusion du jardin</h3>
+                <div class="item-desc">Menthe fraîche, verveine, citronnelle</div>
+              </div>
+              <div class="item-price">25 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Earl Grey</h3>
+                <div class="item-desc">Thé noir bergamote</div>
+              </div>
+              <div class="item-price">22 DH</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Spécialités</summary>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Chocolat chaud</h3>
+                <div class="item-desc">Chocolat belge fondant</div>
+              </div>
+              <div class="item-price">28 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Latte matcha</h3>
+                <div class="item-desc">Thé matcha premium</div>
+              </div>
+              <div class="item-price">32 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Café épicé</h3>
+                <div class="item-desc">Cannelle, cardamome, muscade</div>
+              </div>
+              <div class="item-price">30 DH</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Pâtisseries -->
+      <div class="menu-category">
+        <h2>🍰 Pâtisseries maison</h2>
+        
+        <details>
+          <summary>Pâtisseries individuelles</summary>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Cheesecake</h3>
+                <div class="item-desc">Au citron vert, base spéculos</div>
+              </div>
+              <div class="item-price">38 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Tarte aux fruits</h3>
+                <div class="item-desc">Selon arrivage (fraise, framboise, etc.)</div>
+              </div>
+              <div class="item-price">35 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Fondant au chocolat</h3>
+                <div class="item-desc">Cœur coulant</div>
+              </div>
+              <div class="item-price">35 DH</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Viennoiseries</summary>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Croissant</h3>
+                <div class="item-desc">Pur beurre</div>
+              </div>
+              <div class="item-price">15 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Pain au chocolat</h3>
+                <div class="item-desc">Pur beurre</div>
+              </div>
+              <div class="item-price">15 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Cookie géant</h3>
+                <div class="item-desc">Pépites de chocolat noir</div>
+              </div>
+              <div class="item-price">18 DH</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Plantes -->
+      <div class="menu-category">
+        <h2>🌿 Plantes d'intérieur</h2>
+        
+        <details>
+          <summary>Petites plantes</summary>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Succulente</h3>
+                <div class="item-desc">Pot 6cm, facile d'entretien</div>
+              </div>
+              <div class="item-price">35 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Cactus</h3>
+                <div class="item-desc">Variété assortie</div>
+              </div>
+              <div class="item-price">30 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Pothos</h3>
+                <div class="item-desc">Plante retombante, dépolluante</div>
+              </div>
+              <div class="item-price">45 DH</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Grandes plantes</summary>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Monstera</h3>
+                <div class="item-desc">Pot 17cm, plante tendance</div>
+              </div>
+              <div class="item-price">120 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Ficus lyrata</h3>
+                <div class="item-desc">Grande plante d'intérieur</div>
+              </div>
+              <div class="item-price">150 DH</div>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h3>Calathea</h3>
+                <div class="item-desc">Feuillage décoratif</div>
+              </div>
+              <div class="item-price">95 DH</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Tableau des formules -->
+      <div class="pricing-section">
+        <h2>Nos formules</h2>
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Formule</th>
+              <th>Boisson</th>
+              <th>Pâtisserie</th>
+              <th>Prix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="featured" rowspan="2">Petit-déjeuner</td>
+              <td>Café ou thé</td>
+              <td>Viennoiserie</td>
+              <td>45 DH</td>
+            </tr>
+            <tr>
+              <td>Jus d'orange</td>
+              <td>Pain au chocolat + croissant</td>
+              <td>65 DH</td>
+            </tr>
+            <tr>
+              <td class="featured" rowspan="2">Goûter</td>
+              <td>Boisson chaude</td>
+              <td>Pâtisserie individuelle</td>
+              <td>55 DH</td>
+            </tr>
+            <tr>
+              <td>Thé gourmand</td>
+              <td>3 mini-pâtisseries</td>
+              <td>70 DH</td>
+            </tr>
+            <tr>
+              <td class="featured" colspan="3">Formule déjeuner (12h-14h)</td>
+              <td>85 DH</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="special-offer">
+          <h3>Offre spéciale étudiante</h3>
+          <p>Sur présentation de votre carte étudiante</p>
+          <div class="price">-15%</div>
+          <p>Sur toute la carte du lundi au vendredi</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Urban Garden</h4>
+        <p style="opacity: 0.8;">Café & plantes d'intérieur</p>
+        <p style="opacity: 0.7; margin-top: 1rem;">Créé avec ❤️ par Amal EL ADDAOU</p>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <p>Mar-Sam: 9h - 19h</p>
+        <p>Dim: 10h - 17h</p>
+        <p>Lun: Fermé</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 Mohammadia, Maroc</p>
+        <p>📧 bonjour@urbangarden.ma</p>
+        <p>📱 0622864675</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Urban Garden · Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

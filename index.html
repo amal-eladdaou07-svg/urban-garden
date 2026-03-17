@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Garden · Café & Plantes</title>
+  
+  <meta name="description" content="Urban Garden - Café, plantes et art de vivre à Mohammadia. Découvrez notre concept unique." />
+  <meta name="keywords" content="café, plantes, jardin urbain, Mohammadia, Maroc" />
+  <meta property="og:title" content="Urban Garden · Café & Plantes" />
+  <meta property="og:description" content="Un lieu unique où la nature et la détente se rencontrent." />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* Styles supplémentaires pour l'accueil */
+    .hero-video {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-video video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      padding: 0 20px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    .hero-content .btn {
+      background: var(--terracotta);
+      color: white;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .hero-content .btn:hover {
+      background: var(--sage);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .services-preview {
+      padding: 4rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-preview h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--sage);
+      margin-bottom: 3rem;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .preview-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .preview-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .preview-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .preview-card h3 {
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonials-section {
+      background: linear-gradient(135deg, var(--sage), #9bba9b);
+      color: white;
+      padding: 4rem 5%;
+    }
+
+    .testimonials-section h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(5px);
+      padding: 2rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .testimonial-card img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 2px solid white;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">Urban Garden</a>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="about.html">Notre histoire</a>
+        <a href="services.html">Carte</a>
+        <a href="gallery.html">Galerie</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero avec vidéo background -->
+    <section class="hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="videos/mixkit-a-waiter-serves-coffee-to-a-customer-205-hd-ready.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo.
+      </video>
+      <div class="hero-content">
+        <h1>Urban Garden</h1>
+        <p>Café · Plantes · Art de vivre</p>
+        <a href="services.html" class="btn">Découvrir la carte</a>
+      </div>
+    </section>
+
+    <!-- Aperçu des services -->
+    <section class="services-preview">
+      <h2>Notre concept</h2>
+      <div class="preview-grid">
+        <div class="preview-card reveal">
+          <div class="preview-icon">☕</div>
+          <h3>Café de spécialité</h3>
+          <p>Sélection de cafés torréfiés artisanalement pour des moments uniques.</p>
+        </div>
+        <div class="preview-card reveal">
+          <div class="preview-icon">🌿</div>
+          <h3>Plantes rares</h3>
+          <p>Une collection de plantes d'intérieur soigneusement choisies.</p>
+        </div>
+        <div class="preview-card reveal">
+          <div class="preview-icon">🥐</div>
+          <h3>Pâtisseries maison</h3>
+          <p>Créations sucrées préparées chaque matin avec des produits frais.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Témoignages clients -->
+    <section class="testimonials-section">
+      <h2>Ils nous adorent</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah">
+          <p class="testimonial-text">"L'endroit parfait pour travailler et se détendre. Le café est excellent et l'ambiance apaisante."</p>
+          <p class="testimonial-author">- Sarah M.</p>
+        </div>
+        <div class="testimonial-card reveal">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Karim">
+          <p class="testimonial-text">"Une équipe passionnée et des conseils précieux pour mes plantes. Je recommande vivement !"</p>
+          <p class="testimonial-author">- Karim B.</p>
+        </div>
+        <div class="testimonial-card reveal">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Leila">
+          <p class="testimonial-text">"Les pâtisseries sont divines et le cadre est magnifique. Mon nouveau repaire préféré."</p>
+          <p class="testimonial-author">- Leila T.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Urban Garden</h4>
+        <p style="opacity: 0.8;">Café & plantes d'intérieur</p>
+        <p style="opacity: 0.7; margin-top: 1rem;">Créé avec ❤️ par Amal EL ADDAOU</p>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <p>Mar-Sam: 9h - 19h</p>
+        <p>Dim: 10h - 17h</p>
+        <p>Lun: Fermé</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 Mohammadia, Maroc</p>
+        <p>📧 bonjour@urbangarden.ma</p>
+        <p>📱 0622864675</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Urban Garden · Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
